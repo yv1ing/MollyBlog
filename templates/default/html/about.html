@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ .site_info.title }}</title>
+    <title>{{ .site_info.title }} | {{ .about.title }}</title>
     <link rel="icon" type="image/x-icon" href="{{ .site_info.logo }}"/>
     <link rel="stylesheet" href="../assets/css/lib/fontawesome.all.min.css">
     <link rel="stylesheet" href="../assets/css/lib/bootstrap.min.css">
@@ -19,25 +19,27 @@
 <body>
 <div class="root-container">
 
+    <!-- menu -->
+    <div class="container p-3">
+        <div class="row pt-lg-3">
+            <div class="col">
+                {{ range $i, $v := .menu.Items }}
+                <span class="main-menu-item">
+                    <i class="{{ $v.Icon }} m-icon"></i>
+                    <a class="main-menu-link" href="{{ $v.Url }}"> {{ $v.Name }} </a>
+                </span>
+                {{ end }}
+            </div>
+        </div>
+    </div>
+
     <!-- body -->
     <div class="container p-3">
         <div class="row pt-lg-3">
-            <div class="col-8 mx-auto">
-                <div class="about-title-wrap">
-                    <h3 class="about-title"># {{ .about.title }}</h3>
-                    <div class="row pt-3">
-                        <div class="col-12 col-md-9 mx-auto post-menu">
-                            {{ range $i, $v := .menu.Items }}
-                            <i class="{{ $v.Icon }} m-icon"></i>
-                            <a class="main-menu-link" href="{{ $v.Url }}"> {{ $v.Name }} </a>
-                            {{ end }}
-                        </div>
-                    </div>
-                </div>
-                <div class="about-content-wrap">
-                    <div class="about-content">
-                        {{ .about.content }}
-                    </div>
+            <div class="col mx-auto">
+                <h3 class="about-title"># {{ .about.title }}</h3>
+                <div class="about-content">
+                    {{ .about.content }}
                 </div>
             </div>
         </div>
